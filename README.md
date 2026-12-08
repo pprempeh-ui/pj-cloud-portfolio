@@ -1,33 +1,59 @@
-# PJ Cloud Portfolio (S3 + CloudFront + GitHub Actions)
 
-Static portfolio website hosted on **Amazon S3** and delivered globally with **CloudFront**.  
-Deployments are automated using **GitHub Actions** (CI/CD) with an IAM user that has least-privilege permissions.
+# PJ Cloud Infrastructure & Cybersecurity Portfolio
 
-## Live Site
-- CloudFront URL: https://d252ge09mq1187.cloudfront.net
+Independent technical portfolio demonstrating hands-on experience in cloud infrastructure, cybersecurity, systems administration, automation, and IT support.
 
-## Architecture
-- **S3**: Stores website files (private origin)
-- **CloudFront**: CDN in front of S3 for global caching + HTTPS
-- **IAM**: `github-deploy` user with limited permissions
-- **GitHub Actions**: On push to `main`, syncs files to S3 and invalidates CloudFront
+## Project Overview
 
-## CI/CD Workflow (What happens on every push)
-1. GitHub Actions runs on `push` to `main`
-2. Configures AWS credentials using repository secrets
-3. Syncs repo files to the S3 bucket (`aws s3 sync`)
-4. Invalidates CloudFront cache so updates appear quickly
+This portfolio was originally deployed using Amazon S3, Amazon CloudFront, AWS IAM, and GitHub Actions CI/CD automation.
 
-## GitHub Secrets Used
-- `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY`
-- `AWS_REGION`
-- `S3_BUCKET`
-- `CLOUDFRONT_DISTRIBUTION_ID`
+## Deployment Status
 
-## Tech Used
-AWS (S3, CloudFront, IAM), GitHub Actions, HTML/CSS
+- Original AWS deployment successfully completed.
+- AWS live hosting is not currently being maintained.
+- Automated AWS deployment workflow is currently disabled.
+- Project source code and documentation remain available on GitHub.
 
-## Notes / Lessons Learned
-- CloudFront is a **global** service; invalidation permissions must be granted via IAM.
-- Correct CloudFront Distribution ID is required to avoid `NoSuchDistribution`.
+## Original AWS Architecture
+
+- Amazon S3: Private storage for static website files.
+- Amazon CloudFront: Global content delivery and HTTPS.
+- AWS IAM: Least-privilege access management.
+- GitHub Actions: Automated deployment and cache invalidation.
+- HTML/CSS: Responsive portfolio website.
+
+## CI/CD Implementation
+
+The original automated deployment process included:
+
+1. Triggering GitHub Actions upon changes to the main branch.
+2. Configuring AWS authentication using repository secrets.
+3. Synchronizing website files with Amazon S3.
+4. Invalidating CloudFront cache following deployment.
+
+## Technical Skills Demonstrated
+
+- AWS Cloud Infrastructure
+- Cloud Security
+- Identity and Access Management (IAM)
+- GitHub Actions and CI/CD
+- Infrastructure Automation
+- Linux and Systems Administration
+- Networking and Technical Troubleshooting
+- HTML and CSS
+
+## Related Project
+
+[DealDrop AWS Architecture Project](https://github.com/pprempeh-ui/dealdrop-aws-architecture)
+
+## Lessons Learned
+
+- Secure static website hosting using a private S3 origin.
+- Applying least-privilege IAM permissions.
+- Automating infrastructure deployment.
+- Troubleshooting AWS permissions and CloudFront configuration.
+- Managing cloud resources and deployment workflows.
+
+## Professional Availability
+
+Open to fully remote opportunities in cloud infrastructure, cybersecurity, systems administration, AWS support, and IT support.
